@@ -15,7 +15,9 @@
 </p>
 
 <p align="center">
-  📲 <strong><a href="https://github.com/Kyla-Zeit/PocketTicker/releases/latest/download/PocketTicker-Android-demo.apk">Download Android Demo APK</a></strong> (ready to sideload on any Android device)
+  📲 <strong><a href="https://github.com/Kyla-Zeit/PocketTicker/releases/latest/download/PocketTicker-Android-demo.apk">Download Android Demo APK</a></strong> (Android 7.0 / API 24 or newer; sideload it and allow installation from your browser or file manager if Android asks — this is a debug-signed portfolio demo, not a Play Store build)
+
+> **Demo data disclosure:** the published demo APK runs the credential-free **mock** market-data provider, so prices in the download are realistic simulated data, not a live feed. Live CoinGecko data is implemented and can be enabled by building from source with `MARKET_DATA_PROVIDER=coingecko` in `.env` (see Configuration below). Portfolio holdings are simulated either way; nothing trades or moves money.
 </p>
 
 ---
@@ -150,7 +152,8 @@ PocketTicker Architecture:
 PocketTicker/
 ├── .github/
 │   └── workflows/
-│       └── ci.yml                 # Automated CI workflow
+│       ├── ci.yml                 # Automated CI workflow
+│       └── release-demo.yml       # Builds and publishes the demo APK release
 ├── android/                       # Native Android Gradle project
 │   ├── app/
 │   │   ├── src/main/
@@ -301,7 +304,7 @@ npm run android
 
 ## 🧪 Testing Strategy
 
-PocketTicker has a comprehensive automated test suite covering all business logic, services, repositories, and state transitions:
+PocketTicker has an automated test suite (52 tests across 14 suites) covering business logic, services, repositories, and state transitions:
 
 ```bash
 npm test
